@@ -1,0 +1,63 @@
+Windows Registry Editor Version 5.00
+
+; ===========================================================================
+; Eurasian Bank — EnterpriseCredentialProvider.dll
+; Регистрация COM-сервера, Credential Provider и Credential Provider Filter.
+;
+; ПЕРЕД ИМПОРТОМ:
+;   1. Скопируйте DLL в C:\Windows\System32\EnterpriseCredentialProvider.dll
+;   2. Проверьте, что GUID здесь совпадают с Guids.h
+;   3. Замените ServerHost / ClientCertThumbprint на реальные значения
+;   4. Импорт выполняется от имени администратора, требуется перезагрузка
+; ===========================================================================
+
+; --------------------------- COM: Credential Provider ----------------------
+[HKEY_CLASSES_ROOT\CLSID\{A1F3C6D2-5B84-4E7C-9E1A-7D0F2B6C4A11}]
+@="Eurasian Bank QR Credential Provider"
+
+[HKEY_CLASSES_ROOT\CLSID\{A1F3C6D2-5B84-4E7C-9E1A-7D0F2B6C4A11}\InprocServer32]
+@="C:\\Windows\\System32\\EnterpriseCredentialProvider.dll"
+"ThreadingModel"="Apartment"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\{A1F3C6D2-5B84-4E7C-9E1A-7D0F2B6C4A11}]
+@="Eurasian Bank QR Credential Provider"
+
+; --------------------------- COM: Credential Provider Filter ---------------
+[HKEY_CLASSES_ROOT\CLSID\{B2E4D7C3-6C95-4F8D-8F2B-8E1A3C7D5B22}]
+@="Eurasian Bank QR Credential Provider Filter"
+
+[HKEY_CLASSES_ROOT\CLSID\{B2E4D7C3-6C95-4F8D-8F2B-8E1A3C7D5B22}\InprocServer32]
+@="C:\\Windows\\System32\\EnterpriseCredentialProvider.dll"
+"ThreadingModel"="Apartment"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Provider Filters\{B2E4D7C3-6C95-4F8D-8F2B-8E1A3C7D5B22}]
+@="Eurasian Bank QR Credential Provider Filter"
+
+; --------------------------- Конфигурация провайдера -----------------------
+[HKEY_LOCAL_MACHINE\SOFTWARE\EurasianBank\EnterpriseCredentialProvider]
+"ServerHost"="auth.corp.eubank.kz"
+"ServerPort"=dword:000020fb
+"WsPath"="/ws/pc"
+"FallbackVerifyPath"="/api/v1/fallback/verify"
+"ClientCertThumbprint"=""
+"ClientCertSubjectHint"=""
+"AllowSelfSignedServer"=dword:00000000
+"ConnectTimeoutMs"=dword:00002710
+"ReceiveTimeoutMs"=dword:00007530
+"ReconnectBackoffMs"=dword:00000bb8
+"ReconnectBackoffMax"=dword:00007530
+"QrTtlSeconds"=dword:0000003c
+"RegenCooldownSeconds"=dword:0000001e
+"SignatureWaitSeconds"=dword:0000001e
+"IdleResetSeconds"=dword:0000012c
+"GracePeriodSeconds"=dword:00000258
+"QrBitmapPixels"=dword:000000c8
+"Enabled"=dword:00000001
+"EnableFallbackTile"=dword:00000001
+"EnforceGracePolicy"=dword:00000001
+"BypassLocalAccounts"=dword:00000001
+
+; --------------------------- Источник событий ------------------------------
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\EventLog\Application\EnterpriseQRAuth]
+"EventMessageFile"="C:\\Windows\\System32\\EnterpriseCredentialProvider.dll"
+"TypesSupported"=dword:00000007

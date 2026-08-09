@@ -1,0 +1,9 @@
+build/
+.dart_tool/
+.flutter-plugins*
+*.pfx
+*.key
+*.crt
+*.srl
+ecp-broker
+devices.db

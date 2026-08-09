@@ -1,0 +1,12 @@
+Windows Registry Editor Version 5.00
+
+; Аварийное удаление провайдера. Применяйте из безопасного режима,
+; если провайдер блокирует вход в систему.
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Providers\{A1F3C6D2-5B84-4E7C-9E1A-7D0F2B6C4A11}]
+
+[-HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Authentication\Credential Provider Filters\{B2E4D7C3-6C95-4F8D-8F2B-8E1A3C7D5B22}]
+
+[-HKEY_CLASSES_ROOT\CLSID\{A1F3C6D2-5B84-4E7C-9E1A-7D0F2B6C4A11}]
+
+[-HKEY_CLASSES_ROOT\CLSID\{B2E4D7C3-6C95-4F8D-8F2B-8E1A3C7D5B22}]
